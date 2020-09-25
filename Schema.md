@@ -1,5 +1,4 @@
-# Tables
-## **Event** (event_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time ,repeat_id)
+# **Event** ## (event_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time ,repeat_id)
 ### **Purpose**: Stores events
 ### **Entity**: Event
 ### **Relations**: Referenced in Attendee and Assignment
