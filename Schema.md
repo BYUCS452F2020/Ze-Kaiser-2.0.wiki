@@ -15,7 +15,7 @@
   * size: (String) how large the gathering is estimated to be
   * creator: (String) discord user id of the creator
 
-## Attendee (user_id, event_id)
+# Attendee (user_id, event_id)
   * Foreign key: event_id - references Event
 ### Purpose:
   * Stores attendees for events
@@ -28,7 +28,7 @@
   * user_id: (Number) discord user id of the user
   * event_id: (Number) id of event the user is attending
 
-## Assignment (assignment_id, event_id, description)
+# Assignment (assignment_id, event_id, description)
   * Foreign key: event_id - references  Event
 ### Purpose:
   * Stores assignments for events
@@ -42,7 +42,7 @@
   * Event_id: (Number) id of the event that the assignment is for
   * description: (String) What the assignment entails
 
-## Assignee (user_id, assignment_id, has_accepted)
+# Assignee (user_id, assignment_id, has_accepted)
   * Foreign key: assignment_id - references  Assignment)
 ### Purpose:
   * Stores assignments of users to specific assignments
