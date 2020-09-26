@@ -1,11 +1,11 @@
-# Event (event_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time ,repeat_id)
+## Event (event_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time ,repeat_id)
+  * Primary Key: event_id
 ### Purpose:
   * Stores events
 ### Entity:
   * Event
 ### Relations:
   * Referenced in Attendee and Assignment
-### Normalization:???????
 ### Columns: 
   * event_id: (Number) unique identifier
   * title: (String) title of the event
@@ -15,7 +15,8 @@
   * size: (String) how large the gathering is estimated to be
   * creator: (String) discord user id of the creator
 
-# Attendee (user_id, event_id)
+## Attendee (user_id, event_id)
+  * Primary key: { user_id, event_id }
   * Foreign key: event_id - references Event
 ### Purpose:
   * Stores attendees for events
@@ -23,12 +24,12 @@
   * Event Attendee
 ### Relations:
   * Attendee is a part of an event
-### Normalization:
 ### Columns:
   * user_id: (Number) discord user id of the user
   * event_id: (Number) id of event the user is attending
 
-# Assignment (assignment_id, event_id, description)
+## Assignment (assignment_id, event_id, description)
+  * Primary key: assignment_id
   * Foreign key: event_id - references  Event
 ### Purpose:
   * Stores assignments for events
@@ -36,22 +37,25 @@
   * Event Assignment
 ### Relations:
   * Contains a reference to an Event, referenced in Assignee
-### Normalization:
 ### Columns:
   * assignment_id: (Number) unique identifier
   * Event_id: (Number) id of the event that the assignment is for
   * description: (String) What the assignment entails
 
-# Assignee (user_id, assignment_id, has_accepted)
-  * Foreign key: assignment_id - references  Assignment)
+## Assignee (user_id, assignment_id, has_accepted)
+  * Primary Key: { user_id, assignment_id }
+  * Foreign key: assignment_id - references  Assignment
 ### Purpose:
   * Stores assignments of users to specific assignments
 ### Entity:
   * Assignment Assignee
 ### Relations:
   * References the Assignment table
-### Normalization: 
 ### Columns:
   * user_id: (Number) discord user id of the user
   * assignment_id: (Number) id of assignment user is assigned to
   * has_accepted: (Boolean) has the user accepted the assignment
+
+# Evidence of Normalization:
+  * Each table represents a separate entity for this feature: Event, Attendee, Assignment, Assignee
+  * Each table depend on their corresponding primary key
