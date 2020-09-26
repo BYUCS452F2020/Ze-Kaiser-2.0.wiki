@@ -14,6 +14,8 @@
   * description: (String) Descriptive text explaining the event
   * size: (String) how large the gathering is estimated to be
   * creator: (String) discord user id of the creator
+  * reminder_date_time: (ISO 8601 DateTime String) date and time to remind attendees about the event
+  * repeat_id: (Number) id to associate repeating events together
 
 ## Attendee (user_id, event_id)
   * Primary key: { user_id, event_id }
