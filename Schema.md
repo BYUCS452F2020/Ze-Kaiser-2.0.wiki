@@ -1,4 +1,4 @@
-## Event (event_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time ,repeat_id)
+## Event (event_id, server_id, title, start_date_time, end_date_time, description, size, creator, reminder_date_time, repeat_id)
   * Primary Key: event_id
 ### Purpose:
   * Stores events
@@ -7,7 +7,8 @@
 ### Relations:
   * Referenced in Attendee and Assignment
 ### Columns: 
-  * event_id: (Number) unique identifier
+  * event_id: (String) unique identifier
+  * server_id: (String) unique identifier
   * title: (String) title of the event
   * start_date_time: (ISO 8601 DateTime String) date and time the event starts
   * end_date_time: (ISO 8601 DateTime String) date and time the event ends
@@ -15,7 +16,7 @@
   * size: (String) how large the gathering is estimated to be
   * creator: (String) discord user id of the creator
   * reminder_date_time: (ISO 8601 DateTime String) date and time to remind attendees about the event
-  * repeat_id: (Number) id to associate repeating events together
+  * repeat_id: (String) id to associate repeating events together
 
 ## Attendee (user_id, event_id)
   * Primary key: { user_id, event_id }
@@ -27,8 +28,8 @@
 ### Relations:
   * Attendee is a part of an event
 ### Columns:
-  * user_id: (Number) discord user id of the user
-  * event_id: (Number) id of event the user is attending
+  * user_id: (String) discord user id of the user
+  * event_id: (String) id of event the user is attending
 
 ## Assignment (assignment_id, event_id, description)
   * Primary key: assignment_id
@@ -40,8 +41,8 @@
 ### Relations:
   * Contains a reference to an Event, referenced in Assignee
 ### Columns:
-  * assignment_id: (Number) unique identifier
-  * Event_id: (Number) id of the event that the assignment is for
+  * assignment_id: (String) unique identifier
+  * Event_id: (String) id of the event that the assignment is for
   * description: (String) What the assignment entails
 
 ## Assignee (user_id, assignment_id, has_accepted)
@@ -54,8 +55,8 @@
 ### Relations:
   * References the Assignment table
 ### Columns:
-  * user_id: (Number) discord user id of the user
-  * assignment_id: (Number) id of assignment user is assigned to
+  * user_id: (String) discord user id of the user
+  * assignment_id: (String) id of assignment user is assigned to
   * has_accepted: (Boolean) has the user accepted the assignment
 
 # Evidence of Normalization:
